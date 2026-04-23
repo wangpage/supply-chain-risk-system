@@ -10,7 +10,6 @@ MCP Tools:
 - list_files: 列出沙盒工作目录中的文件
 """
 
-import json
 import os
 import subprocess
 import sys

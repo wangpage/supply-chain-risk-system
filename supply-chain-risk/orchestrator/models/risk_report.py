@@ -1,7 +1,6 @@
 """Pydantic models for risk reports and API responses."""
 
 from pydantic import BaseModel, Field
-from datetime import datetime
 
 
 class RiskFactor(BaseModel):

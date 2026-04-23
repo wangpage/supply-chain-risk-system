@@ -7,21 +7,20 @@ coordinating shipping and news MCP servers with LLM reasoning.
 
 import asyncio
 import os
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 
-# Load .env from project root
+# Load .env from project root before any module-level imports that may rely on env vars
 load_dotenv(Path(__file__).parent.parent / ".env")
 
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException  # noqa: E402
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from .agent import RiskPredictionAgent
-from .models.query import (
+from .agent import RiskPredictionAgent  # noqa: E402
+from .models.query import (  # noqa: E402
     RouteRiskQuery, VesselMonitorQuery, FreeformQuery,
     DwellTimeQuery, CarbonCostQuery, CanalCheckQuery,
 )

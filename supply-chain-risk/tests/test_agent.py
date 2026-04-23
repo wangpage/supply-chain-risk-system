@@ -252,7 +252,7 @@ class TestAgentOrchestration:
 
         with patch("orchestrator.agent.llm_client") as mock_llm:
             mock_llm.chat_json.return_value = {"risk_score": 50, "risk_level": "Moderate"}
-            result = await agent.monitor_vessel("TEST SHIP")
+            await agent.monitor_vessel("TEST SHIP")
 
         agent.ops.dwell_time_predict.assert_called_once()
         agent.ops.logistics_action_lookup.assert_called_once()

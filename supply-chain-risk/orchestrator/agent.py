@@ -469,9 +469,12 @@ class RiskPredictionAgent:
         )
         for i, r in enumerate([canal_panama, canal_suez, canal_malacca]):
             if isinstance(r, Exception):
-                if i == 0: canal_panama = {"error": str(r)}
-                elif i == 1: canal_suez = {"error": str(r)}
-                else: canal_malacca = {"error": str(r)}
+                if i == 0:
+                    canal_panama = {"error": str(r)}
+                elif i == 1:
+                    canal_suez = {"error": str(r)}
+                else:
+                    canal_malacca = {"error": str(r)}
 
         # Carbon cost sample: Asia-Europe diversion
         carbon_sample = await self.ops.carbon_cost_calculate(

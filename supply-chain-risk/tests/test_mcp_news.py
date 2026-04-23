@@ -19,7 +19,8 @@ news = _import_news()
 
 class TestGeopoliticalNewsSearch:
     def test_keyword_search(self):
-        result = news.geopolitical_news_search(keywords=["Red Sea", "Houthi"])
+        # days_back=365 guards against mock data aging out of the default 7-day window
+        result = news.geopolitical_news_search(keywords=["Red Sea", "Houthi"], days_back=365)
         assert result["status"] == "ok"
         assert result["count"] >= 1
         for article in result["articles"]:

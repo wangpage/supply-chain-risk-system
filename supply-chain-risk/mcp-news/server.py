@@ -16,7 +16,6 @@ import hashlib
 import json
 import logging
 import os
-import sys
 import time
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
@@ -219,9 +218,9 @@ def _score_article_risk(article: dict) -> tuple[int, str, str]:
 
     h = sum(1 for t in high_risk if t in text)
     m = sum(1 for t in medium_risk if t in text)
-    l = sum(1 for t in low_risk if t in text)
+    lo = sum(1 for t in low_risk if t in text)
 
-    score = min(h * 22 + m * 12 + max(0, 25 - l * 8), 100)
+    score = min(h * 22 + m * 12 + max(0, 25 - lo * 8), 100)
     score = max(score, 5)  # Floor at 5
 
     if score >= 80:
