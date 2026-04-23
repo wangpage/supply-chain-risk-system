@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+    ports:
+      - "${ORCHESTRATOR_PORT:-8200}:8200"
+    environment:
+      - ZHIZENGZENG_API_KEY=${ZHIZENGZENG_API_KEY}
+      - ZHIZENGZENG_BASE_URL=${ZHIZENGZENG_BASE_URL:-https://api.zhizengzeng.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gemini-2.5-flash-preview-05-20}
+      - USE_MOCK=${USE_MOCK:-true}
+      - ORCHESTRATOR_PORT=8200
+      - RISK_SCAN_INTERVAL_MINUTES=${RISK_SCAN_INTERVAL_MINUTES:-30}
+      - PYTHON_PATH=/usr/local/bin/python3
+    volumes:
+      - ./mcp-shipping:/app/mcp-shipping:ro
+      - ./mcp-news:/app/mcp-news:ro
+      - ./mcp-operational:/app/mcp-operational:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8200/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

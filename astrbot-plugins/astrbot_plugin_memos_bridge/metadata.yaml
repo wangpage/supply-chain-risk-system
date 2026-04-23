@@ -1,0 +1,12 @@
+display_name: "MemOS 记忆桥接"
+description: "桥接 AstrBot 与 MemOS 记忆系统，让 Agent 具备跨会话长期记忆能力"
+version: "1.0.0"
+author: "supply-chain-team"
+repo: ""
+support_platforms:
+  - lark
+  - dingtalk
+  - weixin_official_account
+  - telegram
+  - discord
+  - slack

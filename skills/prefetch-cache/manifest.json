@@ -1,0 +1,119 @@
+{
+  "version": "2.0",
+  "project": "supply-chain-risk-coding-assistant",
+  "description": "本项目沙盒依赖预热清单 — 服务于 OpenClaw 沙盒 + mcp-python-interpreter + 移动端编程助手",
+
+  "cache_dir": "/var/cache/prefetch",
+  "sandbox_mount": "/tmp/sandbox/.cache",
+
+  "pip_project": [
+    "mcp>=1.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "pydantic>=2.0.0",
+    "apscheduler>=3.10.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "openai>=1.0.0",
+    "neo4j>=5.0.0",
+    "qdrant-client>=1.7.0",
+    "feedparser>=6.0.0",
+    "tenacity>=8.2.0"
+  ],
+
+  "pip_coding_assistant": [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "scipy",
+    "sympy",
+    "scikit-learn",
+    "requests",
+    "beautifulsoup4",
+    "lxml",
+    "openpyxl",
+    "mplfinance",
+    "pillow",
+    "pytz",
+    "python-dateutil",
+    "tabulate"
+  ],
+
+  "pip_supply_chain": [
+    "geopy",
+    "shapely",
+    "pyais",
+    "searoute"
+  ],
+
+  "apt": [
+    "build-essential",
+    "git",
+    "git-lfs",
+    "curl",
+    "ca-certificates",
+    "libgomp1",
+    "libopenblas-dev",
+    "libjpeg-dev",
+    "libpng-dev",
+    "libfreetype6-dev",
+    "fonts-noto-cjk"
+  ],
+
+  "models": [
+    {
+      "repo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "purpose": "MemOS 语义检索嵌入模型",
+      "size_mb": 470
+    },
+    {
+      "repo": "BAAI/bge-small-zh-v1.5",
+      "purpose": "中文新闻语义检索 (mcp-news)",
+      "size_mb": 100
+    },
+    {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "purpose": "DGX Spark 本地推理 (TensorRT-LLM 引擎源)",
+      "size_mb": 15000,
+      "optional": true
+    }
+  ],
+
+  "git": [
+    {
+      "url": "https://github.com/AstrBotDevs/AstrBot.git",
+      "branch": "master",
+      "purpose": "Bot 框架"
+    },
+    {
+      "url": "https://github.com/MemTensor/MemOS.git",
+      "branch": "main",
+      "purpose": "记忆系统"
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/python-sdk.git",
+      "branch": "main",
+      "purpose": "MCP Python SDK"
+    },
+    {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM.git",
+      "branch": "main",
+      "purpose": "DGX Spark 推理引擎编译",
+      "optional": true
+    }
+  ],
+
+  "mirrors": {
+    "pypi": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "huggingface": "https://hf-mirror.com",
+    "apt": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu"
+  },
+
+  "collection_log": {
+    "last_collected_at": null,
+    "triggered_by": null,
+    "dynamic_entries": []
+  }
+}

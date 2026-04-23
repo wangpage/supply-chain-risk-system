@@ -1,0 +1,8 @@
+[project]
+name = "mcp-operational"
+version = "0.1.0"
+description = "Operational intelligence MCP server: port dwell time, EU ETS carbon cost, and canal/strait restrictions"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]

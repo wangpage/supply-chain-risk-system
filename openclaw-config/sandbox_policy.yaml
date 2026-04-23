@@ -1,0 +1,100 @@
+# OpenClaw 沙盒安全策略配置
+# 用于 MCP Python Interpreter Server 的代码执行隔离
+
+sandbox:
+  name: "coding-assistant-sandbox"
+  description: "移动端编程助手代码执行沙盒"
+
+  # 文件系统策略
+  filesystem:
+    # 只读挂载（用户项目文件）
+    readonly_mounts:
+      - host: "/data/user-projects"
+        container: "/projects"
+    # 可写临时目录
+    writable_dirs:
+      - "/tmp/sandbox"        # 代码执行工作目录
+      - "/tmp/output"         # 输出文件（图表等）
+    # 禁止访问路径
+    blocked_paths:
+      - "/etc/passwd"
+      - "/etc/shadow"
+      - "/root"
+      - "/home"
+
+  # 网络策略
+  network:
+    mode: "whitelist"          # whitelist | block_all | allow_all
+    allowed_domains:
+      # Python 包安装
+      - "pypi.org"
+      - "files.pythonhosted.org"
+      - "pypi.tuna.tsinghua.edu.cn"      # 清华 PyPI 镜像
+      # 航运数据 API
+      - "api.marinetraffic.com"
+      - "services.marinetraffic.com"
+      # 新闻源
+      - "gcaptain.com"
+      - "splash247.com"
+      - "reuters.com"
+      - "lloydslist.com"
+      # 碳市场数据
+      - "ember-climate.org"
+      # 巴拿马运河
+      - "pancanal.com"
+    blocked_ports:
+      - 22     # SSH
+      - 23     # Telnet
+      - 25     # SMTP
+      - 3306   # MySQL
+      - 5432   # PostgreSQL
+      - 6379   # Redis
+
+  # 资源限制
+  resource_limits:
+    cpu_seconds: 30            # 最大 CPU 执行时间
+    memory_mb: 512             # 最大内存（MB）
+    disk_mb: 100               # 最大磁盘写入（MB）
+    max_processes: 10          # 最大进程数
+    max_open_files: 100        # 最大打开文件数
+
+  # 高危操作审批
+  approval_required:
+    - pattern: "rm -rf"
+      description: "递归删除操作"
+    - pattern: "curl.*POST"
+      description: "外发 POST 请求"
+    - pattern: "pip install"
+      description: "安装 Python 包"
+      auto_approve_whitelist: true   # 白名单内的包自动批准
+    - pattern: "chmod"
+      description: "修改文件权限"
+    - pattern: "wget"
+      description: "下载外部文件"
+
+  # 审计日志
+  audit:
+    enabled: true
+    log_path: "/var/log/openclaw/sandbox.log"
+    log_level: "INFO"
+    record_fields:
+      - timestamp
+      - user_id
+      - code_hash
+      - language
+      - execution_time
+      - return_code
+      - files_created
+
+# 供应链专用沙盒（用于航运数据处理）
+supply_chain_sandbox:
+  name: "supply-chain-analysis"
+  extends: "coding-assistant-sandbox"
+  network:
+    additional_domains:
+      - "api.searoutes.com"
+      - "api.spire.com"
+      - "api.project44.com"
+  resource_limits:
+    cpu_seconds: 60            # 供应链分析需要更长时间
+    memory_mb: 1024

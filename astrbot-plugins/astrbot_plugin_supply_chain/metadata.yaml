@@ -1,0 +1,12 @@
+display_name: "供应链风险预警"
+description: "多智能体协同分析航运风险，含港口滞留时间、EU ETS碳税、运河吃水限制，飞书预警卡片推送"
+version: "1.0.0"
+author: "supply-chain-team"
+repo: ""
+support_platforms:
+  - lark
+  - dingtalk
+  - weixin_official_account
+  - telegram
+  - discord
+  - slack

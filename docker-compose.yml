@@ -1,0 +1,169 @@
+version: "3.8"
+
+# 全球供应链风险预测与移动端编程助手系统 — 完整服务栈
+# Usage: docker compose up -d
+
+services:
+
+  # ── 核心编排层 ──
+
+  orchestrator:
+    build:
+      context: ./supply-chain-risk
+      dockerfile: orchestrator/Dockerfile
+    ports:
+      - "${ORCHESTRATOR_PORT:-8200}:8200"
+    environment:
+      - ZHIZENGZENG_API_KEY=${ZHIZENGZENG_API_KEY}
+      - ZHIZENGZENG_BASE_URL=${ZHIZENGZENG_BASE_URL:-https://api.zhizengzeng.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gemini-2.5-flash-preview-05-20}
+      - USE_MOCK=${USE_MOCK:-true}
+      - ORCHESTRATOR_PORT=8200
+      - RISK_SCAN_INTERVAL_MINUTES=${RISK_SCAN_INTERVAL_MINUTES:-30}
+      - PYTHON_PATH=/usr/local/bin/python3
+    volumes:
+      - ./supply-chain-risk/mcp-shipping:/app/mcp-shipping:ro
+      - ./supply-chain-risk/mcp-news:/app/mcp-news:ro
+      - ./supply-chain-risk/mcp-operational:/app/mcp-operational:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8200/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - app-network
+
+  # ── MCP Python Interpreter (代码执行) ──
+
+  python-interpreter:
+    build:
+      context: ./mcp-python-interpreter
+      dockerfile: Dockerfile
+    ports:
+      - "${PYTHON_MCP_PORT:-8102}:8102"
+    environment:
+      - OPENCLAW_MODE=${OPENCLAW_MODE:-subprocess}
+      - OPENCLAW_URL=${OPENCLAW_URL:-http://openclaw:8300}
+      - SANDBOX_WORKDIR=/tmp/sandbox
+      - MAX_EXECUTION_TIME=30
+      # 契约 B: 沙盒执行时优先命中本地预热缓存
+      - PIP_INDEX_URL=file:///tmp/sandbox/.cache/pip/simple
+      - PIP_EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+      - HF_HOME=/tmp/sandbox/.cache/hf
+      - HF_ENDPOINT=https://hf-mirror.com
+    volumes:
+      - sandbox-data:/tmp/sandbox
+      - prefetch-cache:/tmp/sandbox/.cache:ro
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ── Prefetch Cache 收集器 (契约 A) ──
+  # 接收 coding_agent 的 /collect 调用,解析代码依赖并写入 manifest
+
+  prefetch-cache:
+    image: python:3.11-slim
+    working_dir: /app/skills/prefetch-cache/scripts
+    command: >
+      sh -c "pip install --no-cache-dir fastapi uvicorn pydantic &&
+             uvicorn collect_server:app --host 0.0.0.0 --port 9100"
+    ports:
+      - "${PREFETCH_PORT:-9100}:9100"
+    environment:
+      - PREFETCH_MANIFEST=/app/skills/prefetch-cache/manifest.json
+      - PREFETCH_INLINE_DOWNLOAD=${PREFETCH_INLINE_DOWNLOAD:-false}
+    volumes:
+      - ./skills/prefetch-cache:/app/skills/prefetch-cache
+      - prefetch-cache:/var/cache/prefetch
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ── MemOS 记忆系统 ──
+
+  memos:
+    image: ${MEMOS_IMAGE:-memos/memos:latest}
+    ports:
+      - "${MEMOS_PORT:-8001}:8001"
+    environment:
+      - MEMOS_STORAGE_TYPE=${MEMOS_STORAGE_TYPE:-local}
+    volumes:
+      - memos-data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ── Neo4j 知识图谱 (MemOS 后端) ──
+
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"   # Web UI
+      - "7687:7687"   # Bolt 协议
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-changeme}
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j-data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ── Qdrant 向量检索 (MemOS 后端) ──
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"   # REST API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant-data:/qdrant/storage
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ── AstrBot 多平台 Bot 框架 ──
+
+  astrbot:
+    build:
+      context: .
+      dockerfile: astrbot-plugins/Dockerfile
+    ports:
+      - "${ASTRBOT_PORT:-9000}:9000"
+    environment:
+      - LLM_BASE_URL=${LLM_BASE_URL:-http://trt-llm:8080/v1}
+      - LLM_API_KEY=${LLM_API_KEY:-local-key}
+      - LLM_MODEL=${LLM_MODEL:-local-llm}
+      - MEMOS_BASE_URL=http://memos:8001
+      - ORCHESTRATOR_URL=http://orchestrator:8200
+      - PYTHON_MCP_URL=http://python-interpreter:8102
+      - OPENCLAW_URL=http://openclaw:8300
+      - PREFETCH_URL=http://prefetch-cache:9100
+      - FEISHU_APP_ID=${FEISHU_APP_ID}
+      - FEISHU_APP_SECRET=${FEISHU_APP_SECRET}
+      - FEISHU_VERIFICATION_TOKEN=${FEISHU_VERIFICATION_TOKEN}
+      - FEISHU_ENCRYPT_KEY=${FEISHU_ENCRYPT_KEY}
+      - FEISHU_ALERT_CHAT_ID=${FEISHU_ALERT_CHAT_ID}
+    volumes:
+      - ./config:/app/config:ro
+      - ./astrbot-plugins:/app/plugins:ro
+    depends_on:
+      - orchestrator
+      - memos
+      - python-interpreter
+      - prefetch-cache
+    restart: unless-stopped
+    networks:
+      - app-network
+
+volumes:
+  sandbox-data:
+  memos-data:
+  neo4j-data:
+  qdrant-data:
+  prefetch-cache:
+
+networks:
+  app-network:
+    driver: bridge

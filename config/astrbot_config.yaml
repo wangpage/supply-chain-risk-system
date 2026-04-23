@@ -1,0 +1,86 @@
+# AstrBot 主配置文件
+# 全球供应链风险预测与移动端编程助手系统 v2.0
+
+# ── LLM Provider ──
+provider:
+  type: openai_compatible
+  base_url: ${LLM_BASE_URL:-http://localhost:8080/v1}   # 本地 TRT-LLM OpenAI 兼容端点
+  api_key: ${LLM_API_KEY:-local-key}
+  model: ${LLM_MODEL:-local-llm}
+  temperature: 0.3
+  max_tokens: 4096
+
+# ── 平台接入 ──
+platforms:
+  - type: feishu
+    app_id: ${FEISHU_APP_ID}
+    app_secret: ${FEISHU_APP_SECRET}
+    verification_token: ${FEISHU_VERIFICATION_TOKEN}
+    encrypt_key: ${FEISHU_ENCRYPT_KEY}
+    enabled: true
+
+  - type: dingtalk
+    app_key: ${DINGTALK_APP_KEY}
+    app_secret: ${DINGTALK_APP_SECRET}
+    enabled: false                   # 按需开启
+
+  - type: wechat_official
+    app_id: ${WECHAT_APP_ID}
+    app_secret: ${WECHAT_APP_SECRET}
+    token: ${WECHAT_TOKEN}
+    enabled: false                   # 按需开启
+
+# ── 插件配置 ──
+plugins:
+  # MemOS 记忆桥接
+  memos_bridge:
+    enabled: true
+    memos_base_url: ${MEMOS_BASE_URL:-http://localhost:8001}
+    memory_cubes:
+      user: "user_preferences"
+      tool: "tool_call_history"
+      supply_chain: "supply_chain_knowledge"
+      conversation: "conversation_context"
+    auto_store: true                 # 自动存储对话记忆
+    auto_recall: true                # 自动检索相关记忆
+    recall_top_k: 5                  # 每次检索返回的记忆条数
+
+  # 编程助手
+  coding_agent:
+    enabled: true
+    mcp_server_url: ${PYTHON_MCP_URL:-http://localhost:8102}
+    openclaw_endpoint: ${OPENCLAW_URL:-http://localhost:8300}
+    max_execution_time: 30           # 秒
+    allowed_languages: ["python", "javascript", "bash"]
+    card_template: "code_result"     # 飞书卡片模板名
+
+  # 供应链编排器
+  supply_chain_orchestrator:
+    enabled: true
+    orchestrator_url: ${ORCHESTRATOR_URL:-http://localhost:8200}
+    alert_threshold: 70              # 风险分 >= 70 时触发告警
+    auto_scan_interval: 30           # 全局扫描间隔（分钟）
+    alert_channels:                  # 告警推送目标
+      - platform: feishu
+        chat_id: ${FEISHU_ALERT_CHAT_ID}
+    monitored_routes:
+      - origin: CNSHA
+        destination: NLRTM
+        name: "亚欧线（上海→鹿特丹）"
+      - origin: CNSZX
+        destination: USLAX
+        name: "跨太平洋（深圳→洛杉矶）"
+      - origin: SGSIN
+        destination: NLRTM
+        name: "东南亚→欧洲（新加坡→鹿特丹）"
+
+  # 视频推荐
+  video_recommender:
+    enabled: true
+    video_library_path: "config/video_library.yaml"
+
+# ── 全局设置 ──
+settings:
+  log_level: INFO
+  webhook_port: 9000                 # AstrBot Webhook 监听端口
+  admin_users: []                    # 管理员用户 ID 列表

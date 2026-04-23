@@ -1,0 +1,28 @@
+[project]
+name = "supply-chain-risk"
+version = "2.0.0"
+description = "Multi-agent supply chain risk prediction system with operational intelligence"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "openai>=1.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "feedparser>=6.0.0",
+    "pyyaml>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "asyncio: async test",
+]
+
+[tool.ruff]
+line-length = 120
+select = ["E", "F", "W"]
+ignore = ["E501"]

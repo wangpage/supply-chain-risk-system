@@ -1,0 +1,63 @@
+# ── Secrets (关键: 绝不上传任何 .env) ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.benchmarks/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.venv/
+venv/
+env/
+
+# ── Node / JS (如果 astrbot 前端需要) ──
+node_modules/
+npm-debug.log*
+
+# ── IDE / OS ──
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+
+# ── 项目运行时 ──
+logs/
+*.log
+data/
+sandbox-data/
+memos-data/
+neo4j-data/
+qdrant-data/
+prefetch-cache/downloaded/
+
+# ── Prefetch cache 运行时产物 (manifest 保留, 日志/下载不提交) ──
+skills/prefetch-cache/logs/
+skills/prefetch-cache/downloaded.json
+skills/prefetch-cache/scripts/__pycache__/
+
+# ── 比赛原始材料 (已有 md 设计文档代替) ──
+*.docx
+*.pdf
+*.pptx
+!docs/*.pdf
+
+# ── Claude / AI 工具本地配置 ──
+.claude/settings.local.json

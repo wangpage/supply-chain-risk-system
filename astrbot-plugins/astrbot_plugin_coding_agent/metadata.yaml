@@ -1,0 +1,12 @@
+display_name: "移动端编程助手"
+description: "飞书/钉钉/微信对话即编程，沙盒安全执行，富文本卡片回传"
+version: "1.0.0"
+author: "supply-chain-team"
+repo: ""
+support_platforms:
+  - lark
+  - dingtalk
+  - weixin_official_account
+  - telegram
+  - discord
+  - slack

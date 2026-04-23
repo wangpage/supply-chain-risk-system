@@ -1,0 +1,75 @@
+# 视频推荐库
+# 关键词命中时推送对应视频卡片
+
+videos:
+  - id: vid_openclaw
+    title: "OpenClaw 安全沙盒实战教程"
+    description: "学习如何使用 OpenClaw 构建安全的代码执行沙盒环境"
+    url: "https://example.com/videos/openclaw-tutorial"
+    thumbnail: "https://example.com/thumbnails/openclaw.jpg"
+    duration: "15:30"
+    keywords: ["openclaw", "沙盒", "sandbox", "安全执行", "隔离"]
+    category: "安全"
+
+  - id: vid_mcp
+    title: "Model Context Protocol (MCP) 入门与实战"
+    description: "掌握 MCP 协议，实现 LLM 与外部工具的标准化连接"
+    url: "https://example.com/videos/mcp-guide"
+    thumbnail: "https://example.com/thumbnails/mcp.jpg"
+    duration: "22:45"
+    keywords: ["mcp", "model context protocol", "工具协议", "tool use"]
+    category: "AI 工程"
+
+  - id: vid_trtllm
+    title: "TensorRT-LLM 推理优化指南"
+    description: "NVFP4/FP8 量化加速，本地大模型部署最佳实践"
+    url: "https://example.com/videos/trt-llm-optimization"
+    thumbnail: "https://example.com/thumbnails/trtllm.jpg"
+    duration: "35:10"
+    keywords: ["tensorrt", "trt-llm", "量化", "nvfp4", "fp8", "推理加速"]
+    category: "模型优化"
+
+  - id: vid_supply_chain
+    title: "AI 供应链风险管理算法讲解"
+    description: "多智能体协同分析航运风险，LLM 推演与预警系统设计"
+    url: "https://example.com/videos/supply-chain-risk-ai"
+    thumbnail: "https://example.com/thumbnails/supply-chain.jpg"
+    duration: "28:20"
+    keywords: ["供应链", "航运", "延误预测", "风险管理", "supply chain"]
+    category: "供应链"
+
+  - id: vid_memos
+    title: "MemOS AI 记忆系统实战"
+    description: "为 AI Agent 构建跨会话长期记忆，Knowledge Cube 与记忆检索"
+    url: "https://example.com/videos/memos-tutorial"
+    thumbnail: "https://example.com/thumbnails/memos.jpg"
+    duration: "18:55"
+    keywords: ["memos", "记忆", "memory", "知识库", "向量检索"]
+    category: "AI 工程"
+
+  - id: vid_astrbot
+    title: "AstrBot 多平台 Bot 开发教程"
+    description: "一套代码接入飞书/钉钉/微信，插件化 Agent 开发"
+    url: "https://example.com/videos/astrbot-dev"
+    thumbnail: "https://example.com/thumbnails/astrbot.jpg"
+    duration: "20:15"
+    keywords: ["astrbot", "飞书", "钉钉", "微信", "bot", "机器人"]
+    category: "Bot 开发"
+
+  - id: vid_eu_ets
+    title: "欧盟碳交易 EU ETS 对航运的影响"
+    description: "2026年100%覆盖：碳税成本计算与绿色航运策略"
+    url: "https://example.com/videos/eu-ets-shipping"
+    thumbnail: "https://example.com/thumbnails/eu-ets.jpg"
+    duration: "25:00"
+    keywords: ["碳税", "eu ets", "碳排放", "绿色航运", "carbon"]
+    category: "供应链"
+
+  - id: vid_panama
+    title: "巴拿马运河吃水限制与航运影响"
+    description: "加通湖水位监控、吃水限制计算与替代航线规划"
+    url: "https://example.com/videos/panama-canal-restrictions"
+    thumbnail: "https://example.com/thumbnails/panama.jpg"
+    duration: "19:40"
+    keywords: ["巴拿马", "运河", "吃水", "draft", "panama canal"]
+    category: "供应链"

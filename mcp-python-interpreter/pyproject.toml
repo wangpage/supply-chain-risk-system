@@ -1,0 +1,8 @@
+[project]
+name = "mcp-python-interpreter"
+version = "0.1.0"
+description = "Python/JS/Bash code execution MCP server with OpenClaw sandbox integration"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
