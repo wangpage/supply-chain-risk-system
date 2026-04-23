@@ -41,12 +41,12 @@ npm-debug.log*
 # ── 项目运行时 ──
 logs/
 *.log
-data/
 sandbox-data/
 memos-data/
 neo4j-data/
 qdrant-data/
 prefetch-cache/downloaded/
+# 注意: supply-chain-risk/*/data/ 是项目自带 mock 数据,不能屏蔽
 
 # ── Prefetch cache 运行时产物 (manifest 保留, 日志/下载不提交) ──
 skills/prefetch-cache/logs/

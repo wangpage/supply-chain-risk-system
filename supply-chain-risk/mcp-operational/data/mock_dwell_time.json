@@ -1,0 +1,245 @@
+[
+  {
+    "port_code": "DEHAM",
+    "port_name": "Hamburg",
+    "current_yard_utilization": 0.61,
+    "baseline_dwell_hours": 48,
+    "current_dwell_hours": 52,
+    "historical_events": [
+      {
+        "event_type": "labor_strike",
+        "event_date": "2025-06-15",
+        "duration_days": 3,
+        "strike_type": "warning_strike",
+        "union": "ver.di",
+        "peak_dwell_hours": 192,
+        "recovery_days": 5,
+        "yard_utilization_peak": 0.95,
+        "vessels_affected": 38,
+        "notes": "24-hour warning strike escalated to 72-hour full strike"
+      },
+      {
+        "event_type": "labor_strike",
+        "event_date": "2024-11-20",
+        "duration_days": 1,
+        "strike_type": "warning_strike",
+        "union": "ver.di",
+        "peak_dwell_hours": 96,
+        "recovery_days": 2,
+        "yard_utilization_peak": 0.85,
+        "vessels_affected": 15,
+        "notes": "Short warning strike over wage dispute"
+      },
+      {
+        "event_type": "labor_strike",
+        "event_date": "2022-07-14",
+        "duration_days": 2,
+        "strike_type": "full_strike",
+        "union": "ver.di",
+        "peak_dwell_hours": 168,
+        "recovery_days": 7,
+        "yard_utilization_peak": 0.98,
+        "vessels_affected": 52,
+        "notes": "Major strike during peak season; cascading delays across Northern Europe"
+      }
+    ],
+    "dwell_time_model": {
+      "base_hours": 48,
+      "strike_multiplier_24h": 2.0,
+      "strike_multiplier_72h": 4.0,
+      "strike_multiplier_unlimited": 6.5,
+      "yard_utilization_threshold": 0.80,
+      "yard_utilization_penalty_per_pct": 2.5,
+      "recovery_factor": 1.5,
+      "vessel_size_factor": {
+        "below_10000_teu": 0.8,
+        "10000_to_15000_teu": 1.0,
+        "15000_to_20000_teu": 1.2,
+        "above_20000_teu": 1.5
+      }
+    },
+    "terminals": [
+      {"name": "Burchardkai (CTB)", "operator": "HHLA", "utilization": 0.65, "status": "operational"},
+      {"name": "Altenwerder (CTA)", "operator": "HHLA", "utilization": 0.58, "status": "operational"},
+      {"name": "Tollerort (CTT)", "operator": "HHLA", "utilization": 0.55, "status": "operational"},
+      {"name": "Eurogate Hamburg", "operator": "Eurogate", "utilization": 0.62, "status": "operational"}
+    ]
+  },
+  {
+    "port_code": "NLRTM",
+    "port_name": "Rotterdam",
+    "current_yard_utilization": 0.68,
+    "baseline_dwell_hours": 42,
+    "current_dwell_hours": 48,
+    "historical_events": [
+      {
+        "event_type": "labor_strike",
+        "event_date": "2024-03-10",
+        "duration_days": 1,
+        "strike_type": "warning_strike",
+        "union": "FNV",
+        "peak_dwell_hours": 72,
+        "recovery_days": 2,
+        "yard_utilization_peak": 0.88,
+        "vessels_affected": 22,
+        "notes": "Short action over automation concerns"
+      }
+    ],
+    "dwell_time_model": {
+      "base_hours": 42,
+      "strike_multiplier_24h": 1.8,
+      "strike_multiplier_72h": 3.5,
+      "strike_multiplier_unlimited": 5.5,
+      "yard_utilization_threshold": 0.80,
+      "yard_utilization_penalty_per_pct": 2.0,
+      "recovery_factor": 1.3,
+      "vessel_size_factor": {
+        "below_10000_teu": 0.8,
+        "10000_to_15000_teu": 1.0,
+        "15000_to_20000_teu": 1.2,
+        "above_20000_teu": 1.4
+      }
+    },
+    "terminals": [
+      {"name": "ECT Delta", "operator": "Hutchison", "utilization": 0.72, "status": "operational"},
+      {"name": "APM Terminals Maasvlakte II", "operator": "APM", "utilization": 0.65, "status": "operational"},
+      {"name": "RWG (Rotterdam World Gateway)", "operator": "RWG", "utilization": 0.60, "status": "operational"},
+      {"name": "Euromax Terminal", "operator": "Hutchison", "utilization": 0.68, "status": "operational"}
+    ]
+  },
+  {
+    "port_code": "USLAX",
+    "port_name": "Los Angeles/Long Beach",
+    "current_yard_utilization": 0.78,
+    "baseline_dwell_hours": 72,
+    "current_dwell_hours": 108,
+    "historical_events": [
+      {
+        "event_type": "labor_slowdown",
+        "event_date": "2025-09-01",
+        "duration_days": 14,
+        "strike_type": "work_to_rule",
+        "union": "ILWU",
+        "peak_dwell_hours": 240,
+        "recovery_days": 21,
+        "yard_utilization_peak": 0.97,
+        "vessels_affected": 120,
+        "notes": "Work-to-rule action during contract negotiations"
+      },
+      {
+        "event_type": "congestion_event",
+        "event_date": "2025-02-15",
+        "duration_days": 30,
+        "strike_type": null,
+        "union": null,
+        "peak_dwell_hours": 192,
+        "recovery_days": 14,
+        "yard_utilization_peak": 0.95,
+        "vessels_affected": 85,
+        "notes": "Pre-tariff front-loading surge; chassis shortage"
+      }
+    ],
+    "dwell_time_model": {
+      "base_hours": 72,
+      "strike_multiplier_24h": 1.5,
+      "strike_multiplier_72h": 3.0,
+      "strike_multiplier_unlimited": 5.0,
+      "yard_utilization_threshold": 0.75,
+      "yard_utilization_penalty_per_pct": 3.0,
+      "recovery_factor": 1.8,
+      "vessel_size_factor": {
+        "below_10000_teu": 0.7,
+        "10000_to_15000_teu": 1.0,
+        "15000_to_20000_teu": 1.3,
+        "above_20000_teu": 1.6
+      }
+    },
+    "terminals": [
+      {"name": "APM Terminals Pier 400", "operator": "APM", "utilization": 0.82, "status": "operational"},
+      {"name": "TraPac Terminal", "operator": "NYK/MOL", "utilization": 0.75, "status": "operational"},
+      {"name": "Everport Terminal", "operator": "Evergreen", "utilization": 0.80, "status": "operational"},
+      {"name": "LBCT", "operator": "OOCL", "utilization": 0.72, "status": "operational"}
+    ]
+  },
+  {
+    "port_code": "SGSIN",
+    "port_name": "Singapore",
+    "current_yard_utilization": 0.93,
+    "baseline_dwell_hours": 36,
+    "current_dwell_hours": 84,
+    "historical_events": [
+      {
+        "event_type": "congestion_event",
+        "event_date": "2026-01-15",
+        "duration_days": 60,
+        "strike_type": null,
+        "union": null,
+        "peak_dwell_hours": 120,
+        "recovery_days": null,
+        "yard_utilization_peak": 0.96,
+        "vessels_affected": 200,
+        "notes": "Ongoing Red Sea diversion overflow; record anchorage queues"
+      }
+    ],
+    "dwell_time_model": {
+      "base_hours": 36,
+      "strike_multiplier_24h": 1.5,
+      "strike_multiplier_72h": 3.0,
+      "strike_multiplier_unlimited": 4.5,
+      "yard_utilization_threshold": 0.85,
+      "yard_utilization_penalty_per_pct": 4.0,
+      "recovery_factor": 1.2,
+      "vessel_size_factor": {
+        "below_10000_teu": 0.8,
+        "10000_to_15000_teu": 1.0,
+        "15000_to_20000_teu": 1.1,
+        "above_20000_teu": 1.3
+      }
+    },
+    "terminals": [
+      {"name": "PSA Tuas Mega Port", "operator": "PSA", "utilization": 0.90, "status": "high_volume"},
+      {"name": "PSA Pasir Panjang", "operator": "PSA", "utilization": 0.95, "status": "near_capacity"},
+      {"name": "Jurong Port", "operator": "Jurong", "utilization": 0.85, "status": "operational"}
+    ]
+  },
+  {
+    "port_code": "CNSHA",
+    "port_name": "Shanghai",
+    "current_yard_utilization": 0.89,
+    "baseline_dwell_hours": 54,
+    "current_dwell_hours": 72,
+    "historical_events": [
+      {
+        "event_type": "typhoon_closure",
+        "event_date": "2025-09-20",
+        "duration_days": 2,
+        "strike_type": null,
+        "union": null,
+        "peak_dwell_hours": 144,
+        "recovery_days": 4,
+        "yard_utilization_peak": 0.96,
+        "vessels_affected": 65,
+        "notes": "Typhoon Bebinca forced 48-hour port closure"
+      }
+    ],
+    "dwell_time_model": {
+      "base_hours": 54,
+      "strike_multiplier_24h": 1.5,
+      "strike_multiplier_72h": 3.0,
+      "strike_multiplier_unlimited": 5.0,
+      "yard_utilization_threshold": 0.82,
+      "yard_utilization_penalty_per_pct": 3.5,
+      "recovery_factor": 1.4,
+      "vessel_size_factor": {
+        "below_10000_teu": 0.7,
+        "10000_to_15000_teu": 1.0,
+        "15000_to_20000_teu": 1.2,
+        "above_20000_teu": 1.5
+      }
+    },
+    "terminals": [
+      {"name": "Yangshan Deep Water Port", "operator": "SIPG", "utilization": 0.92, "status": "high_volume"},
+      {"name": "Waigaoqiao Terminal", "operator": "SIPG", "utilization": 0.85, "status": "operational"}
+    ]
+  }
+]

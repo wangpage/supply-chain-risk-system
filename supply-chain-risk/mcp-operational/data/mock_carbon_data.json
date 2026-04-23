@@ -1,0 +1,119 @@
+{
+  "eu_ets": {
+    "current_eua_price_eur": 68.50,
+    "price_date": "2026-03-31",
+    "price_trend": "stable",
+    "30d_avg_price_eur": 65.80,
+    "90d_avg_price_eur": 62.40,
+    "maritime_coverage_pct": 100,
+    "coverage_note": "2026: 100% of MRV-reported emissions for EU port calls must be covered by EUA allowances",
+    "compliance_deadline": "2027-09-30",
+    "penalty_per_ton_eur": 100,
+    "sources": ["ICE Futures Europe", "Ember Climate", "Carbon Pulse"]
+  },
+  "emission_factors": {
+    "vlsfo_co2_kg_per_ton": 3114,
+    "mgo_co2_kg_per_ton": 3206,
+    "lng_co2_kg_per_ton": 2750,
+    "methanol_co2_kg_per_ton": 1375,
+    "notes": "CO2 emission factors per metric ton of fuel burned (IMO 4th GHG Study)"
+  },
+  "vessel_consumption_profiles": {
+    "container_20000_teu_plus": {
+      "description": "Ultra Large Container Vessel (ULCV) 20000+ TEU",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 250,
+      "eco_speed_consumption_tons": 180,
+      "at_berth_consumption_tons": 15,
+      "example_vessels": ["COSCO SHIPPING UNIVERSE", "MSC GULSUN", "HMM ALGECIRAS", "CMA CGM JACQUES SAADE"]
+    },
+    "container_15000_20000_teu": {
+      "description": "Large Container Vessel 15000-20000 TEU",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 200,
+      "eco_speed_consumption_tons": 145,
+      "at_berth_consumption_tons": 12,
+      "example_vessels": ["MAERSK MC-KINNEY MOLLER", "YANG MING WITNESS"]
+    },
+    "container_10000_15000_teu": {
+      "description": "Neo-Panamax Container Vessel 10000-15000 TEU",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 160,
+      "eco_speed_consumption_tons": 115,
+      "at_berth_consumption_tons": 10,
+      "example_vessels": ["HAPAG-LLOYD BERLIN EXPRESS", "PIL GANDHI"]
+    },
+    "container_below_10000_teu": {
+      "description": "Panamax/Sub-Panamax Container Vessel <10000 TEU",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 100,
+      "eco_speed_consumption_tons": 70,
+      "at_berth_consumption_tons": 7,
+      "example_vessels": ["WAN HAI 625", "SITC TOKYO"]
+    },
+    "bulk_carrier_capesize": {
+      "description": "Capesize Bulk Carrier 150000+ DWT",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 55,
+      "eco_speed_consumption_tons": 38,
+      "at_berth_consumption_tons": 5,
+      "example_vessels": ["ATLANTIC SAIL"]
+    },
+    "tanker_vlcc": {
+      "description": "VLCC Oil Tanker 200000+ DWT",
+      "fuel_type": "VLSFO",
+      "daily_consumption_tons": 80,
+      "eco_speed_consumption_tons": 55,
+      "at_berth_consumption_tons": 8,
+      "example_vessels": ["PACIFIC VOYAGER"]
+    },
+    "lng_carrier": {
+      "description": "LNG Carrier",
+      "fuel_type": "LNG",
+      "daily_consumption_tons": 130,
+      "eco_speed_consumption_tons": 100,
+      "at_berth_consumption_tons": 10,
+      "example_vessels": ["SAUDI RIYADH"]
+    }
+  },
+  "route_distances_nm": {
+    "CNSHA_NLRTM_suez": 10560,
+    "CNSHA_NLRTM_cape": 15820,
+    "CNSHA_NLRTM_delta_nm": 5260,
+    "CNSHA_DEHAM_suez": 10800,
+    "CNSHA_DEHAM_cape": 16060,
+    "CNSHA_DEHAM_delta_nm": 5260,
+    "CNSZX_NLRTM_suez": 10090,
+    "CNSZX_NLRTM_cape": 15350,
+    "CNSZX_NLRTM_delta_nm": 5260,
+    "CNSHA_USLAX_pacific": 6380,
+    "CNSHA_USNYC_panama": 11200,
+    "CNSHA_USNYC_suez": 12600,
+    "CNSHA_USNYC_delta_nm": 1400,
+    "SGSIN_NLRTM_suez": 8440,
+    "SGSIN_NLRTM_cape": 11760,
+    "SGSIN_NLRTM_delta_nm": 3320,
+    "AEJEA_CNSZX_direct": 6200,
+    "notes": "Nautical miles; delta_nm = distance difference between standard and diversion route"
+  },
+  "eu_port_list": [
+    "NLRTM", "DEHAM", "BEANR", "GBFXT", "FRLEH", "ESLPA", "ITGOA",
+    "GRATH", "PTLIS", "SESTO", "FIMTY", "DKAAR", "PLGDN", "IEDUB",
+    "HRRJK", "BGVAR", "ROBUC", "EEMUG", "LVRIX", "LTKLJ"
+  ],
+  "carbon_cost_examples": {
+    "asia_europe_suez_vs_cape": {
+      "route_standard": "Shanghai → Suez → Rotterdam",
+      "route_diversion": "Shanghai → Cape of Good Hope → Rotterdam",
+      "distance_delta_nm": 5260,
+      "vessel_class": "ULCV 20000+ TEU",
+      "speed_knots": 14,
+      "extra_days": 15.6,
+      "extra_fuel_tons": 2808,
+      "extra_co2_tons": 8744,
+      "carbon_cost_eur": 598864,
+      "carbon_cost_usd": 652764,
+      "note": "Based on EUA price EUR 68.50/ton, 100% maritime coverage 2026"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "panama_canal": {
+    "status": "normal_operations",
+    "last_updated": "2026-03-31T06:00:00Z",
+    "gatun_lake": {
+      "current_water_level_ft": 86.2,
+      "normal_range_ft": [84.0, 87.5],
+      "critical_low_ft": 80.0,
+      "historical_low_ft": 78.5,
+      "historical_low_date": "2023-11-15",
+      "trend": "stable",
+      "forecast_30d": "slight_decline",
+      "forecast_reason": "Dry season continues through mid-April; La Nina conditions weakening"
+    },
+    "draft_restrictions": {
+      "neopanamax_locks": {
+        "current_max_draft_ft": 50.0,
+        "normal_max_draft_ft": 50.0,
+        "is_restricted": false,
+        "beam_limit_ft": 168.0,
+        "loa_limit_ft": 1215.0
+      },
+      "panamax_locks": {
+        "current_max_draft_ft": 39.5,
+        "normal_max_draft_ft": 39.5,
+        "is_restricted": false,
+        "beam_limit_ft": 106.0,
+        "loa_limit_ft": 965.0
+      }
+    },
+    "transit_slots": {
+      "current_daily_slots": 32,
+      "normal_daily_slots": 36,
+      "minimum_during_drought": 18,
+      "neopanamax_slots": 12,
+      "panamax_slots": 20,
+      "booking_status": "available",
+      "avg_wait_days": 1.5,
+      "auction_premium_usd": 50000,
+      "notes": "Slot availability improved significantly since 2024 drought crisis"
+    },
+    "advisory_to_shipping": {
+      "advisory_number": "ACP-ADV-2026-012",
+      "issued_date": "2026-03-25",
+      "effective_date": "2026-04-01",
+      "content": "Draft restrictions remain at normal levels. Neopanamax locks: 50.0 ft TFW. Panamax locks: 39.5 ft TFW. Daily transit slots: 32. Booking reservations available for all vessel classes.",
+      "next_review_date": "2026-04-15"
+    },
+    "historical_restrictions": [
+      {
+        "period": "2023-08 to 2024-03",
+        "cause": "El Nino-induced drought",
+        "min_water_level_ft": 78.5,
+        "max_draft_restriction_ft": 44.0,
+        "min_daily_slots": 18,
+        "impact": "Queue times exceeded 21 days; carriers diverted to Suez or Cape routes",
+        "estimated_industry_cost_usd": 3500000000
+      },
+      {
+        "period": "2024-07 to 2024-09",
+        "cause": "Delayed rainy season recovery",
+        "min_water_level_ft": 81.0,
+        "max_draft_restriction_ft": 46.0,
+        "min_daily_slots": 24,
+        "impact": "Moderate delays; some Neopanamax vessels required partial offloading"
+      }
+    ],
+    "vessel_class_impact": {
+      "neopanamax_container": {
+        "typical_vessels": ["MSC GULSUN", "EVERGREEN TRITON", "ONE INNOVATION"],
+        "max_loaded_draft_ft": 52.0,
+        "payload_penalty_at_50ft": "None",
+        "payload_penalty_at_46ft": "Approximately 2000-3000 TEU reduction",
+        "payload_penalty_at_44ft": "Approximately 4000-5000 TEU reduction; may be uneconomical",
+        "alternative_routing": "Suez Canal or intermodal via US West Coast"
+      },
+      "panamax_container": {
+        "typical_vessels": ["WAN HAI 625", "SITC TOKYO"],
+        "max_loaded_draft_ft": 40.5,
+        "payload_penalty_at_39ft": "Minor load reduction, ~500 TEU",
+        "payload_penalty_at_37ft": "Significant reduction, ~1500 TEU",
+        "alternative_routing": "Suez Canal or Cape of Good Hope"
+      },
+      "capesize_bulk": {
+        "typical_vessels": ["ATLANTIC SAIL"],
+        "max_loaded_draft_ft": 60.0,
+        "note": "Cannot transit Panama Canal; always uses Cape or Suez routes"
+      }
+    },
+    "climate_outlook": {
+      "enso_status": "La Nina weakening, transition to neutral expected Q2 2026",
+      "precipitation_forecast": "Near-normal rainfall expected for Panama Canal watershed Apr-Jun 2026",
+      "risk_assessment": "Low risk of severe draft restrictions in next 6 months",
+      "confidence": 0.75,
+      "source": "NOAA Climate Prediction Center + ACP Hydrology"
+    }
+  },
+  "suez_canal": {
+    "status": "severely_disrupted",
+    "last_updated": "2026-03-31T06:00:00Z",
+    "transit_status": {
+      "operational": true,
+      "current_daily_transits": 22,
+      "normal_daily_transits": 55,
+      "decline_pct": 60,
+      "reason": "Houthi attacks forcing majority of commercial traffic to divert"
+    },
+    "toll_incentives": {
+      "discount_pct": 15,
+      "applies_to": "Container vessels returning to Suez routing",
+      "effective_until": "2026-06-30",
+      "notes": "SCA attempting to lure back traffic with discounted tolls"
+    }
+  },
+  "malacca_strait": {
+    "status": "normal_operations",
+    "last_updated": "2026-03-31T06:00:00Z",
+    "draft_restriction_ft": 69.0,
+    "notes": "No restrictions; heavy traffic volume due to Red Sea diversions increasing Singapore-bound traffic",
+    "piracy_risk": "low",
+    "traffic_density": "high"
+  }
+}

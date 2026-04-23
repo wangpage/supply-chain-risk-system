@@ -1,0 +1,58 @@
+feeds:
+  - name: "gCaptain"
+    url: "https://gcaptain.com/feed/"
+    category: "maritime_news"
+    language: "en"
+
+  - name: "The Maritime Executive"
+    url: "https://maritime-executive.com/feed"
+    category: "maritime_news"
+    language: "en"
+
+  - name: "Splash247"
+    url: "https://splash247.com/feed/"
+    category: "maritime_news"
+    language: "en"
+
+  - name: "FreightWaves"
+    url: "https://www.freightwaves.com/feed"
+    category: "logistics"
+    language: "en"
+
+  - name: "The Loadstar"
+    url: "https://theloadstar.com/feed/"
+    category: "logistics"
+    language: "en"
+
+  - name: "Lloyd's List"
+    url: "https://lloydslist.com/rss"
+    category: "maritime_intelligence"
+    language: "en"
+
+  - name: "Reuters Commodities"
+    url: "https://www.reuters.com/arc/outboundfeeds/v3/all/basic/?outputType=xml&_website=reuters&size=10"
+    category: "commodities"
+    language: "en"
+
+  - name: "MarineLink"
+    url: "https://www.marinelink.com/rss/news"
+    category: "maritime_engineering"
+    language: "en"
+
+regions:
+  - name: "Red Sea / Middle East"
+    keywords: ["Red Sea", "Houthi", "Yemen", "Suez Canal", "Bab el-Mandeb", "Iran", "Gulf of Oman"]
+  - name: "East Asia"
+    keywords: ["Taiwan Strait", "South China Sea", "Kinmen", "PLA", "typhoon", "Shanghai", "Shenzhen"]
+  - name: "Northern Europe"
+    keywords: ["Hamburg", "Rotterdam", "Antwerp", "Rhine", "Felixstowe", "strike", "labor"]
+  - name: "North America"
+    keywords: ["Los Angeles", "Long Beach", "New York", "tariff", "chassis", "ILA", "ILWU"]
+  - name: "Southeast Asia"
+    keywords: ["Singapore", "Malacca", "Vietnam", "Malaysia", "congestion"]
+  - name: "East Africa"
+    keywords: ["Somalia", "piracy", "Gulf of Aden", "Horn of Africa", "Djibouti"]
+  - name: "Central America"
+    keywords: ["Panama Canal", "drought", "water level", "transit slots"]
+  - name: "Black Sea"
+    keywords: ["Russia", "Ukraine", "Black Sea", "grain", "sanctions", "Odessa"]
